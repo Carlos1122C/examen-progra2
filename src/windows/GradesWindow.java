@@ -2,10 +2,12 @@ package windows;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 
@@ -45,6 +47,11 @@ public class GradesWindow extends JFrame {
         MyTextField gradeField = new MyTextField("Nota", baseTheme);
         MyButton addButton = new MyButton("Agregar", baseTheme, 10);
         MyButton deleteButton = new MyButton("Borrar", baseTheme, 10);
+        MyButton averageButton = new MyButton("Promedio", baseTheme, 10);
+
+        JLabel averageLabel = new JLabel("Promedio: -");
+        averageLabel.setForeground(baseTheme.textOverColor());
+        averageLabel.setFont(baseTheme.font(Font.BOLD, 16));
 
         MyPanel bottomPanel = new MyPanel(baseTheme, 10, new GridLayout(2, 3, 10, 10));
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -53,6 +60,8 @@ public class GradesWindow extends JFrame {
         bottomPanel.add(gradeField);
         bottomPanel.add(addButton);
         bottomPanel.add(deleteButton);
+        bottomPanel.add(averageButton);
+        bottomPanel.add(averageLabel);
         panel.add(bottomPanel, BorderLayout.SOUTH);
 
         addButton.addActionListener(e -> {
@@ -85,6 +94,14 @@ public class GradesWindow extends JFrame {
         deleteButton.addActionListener(e -> {
             if (!table.removeSelectedRow()) {
                 JOptionPane.showMessageDialog(this, "Selecciona una fila para borrar.");
+            }
+        });
+
+        averageButton.addActionListener(e -> {
+            if (table.getRowCount() == 0) {
+                averageLabel.setText("No hay notas");
+            } else {
+                averageLabel.setText("Promedio: " + String.format("%.2f", table.getAverage()));
             }
         });
 
