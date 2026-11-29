@@ -70,6 +70,15 @@ public class MyTable extends JTable {
         model.addRow(row);
     }
 
+    public boolean removeSelectedRow() {
+        int row = getSelectedRow();
+        if (row == -1) {
+            return false;
+        }
+        model.removeRow(convertRowIndexToModel(row));
+        return true;
+    }
+
     public JScrollPane inScrollPane() {
         JScrollPane scrollPane = new JScrollPane(this);
         Color border = theme.buttonBorderColor();
