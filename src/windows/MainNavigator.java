@@ -14,9 +14,13 @@ public class MainNavigator {
     }
 
     public void setAction(String actionRoute) {
-        if (actionRoute == "login") {
+        // Comparar Strings con == es un problema porque == compara referencias
+        // (si son el mismo objeto en memoria) y no el contenido del texto.
+        // Dos Strings con el mismo texto pueden ser objetos distintos, y == daria false.
+        // equals() compara el contenido, y poner el literal primero evita un NullPointerException.
+        if ("login".equals(actionRoute)) {
             showLogin();
-        } else if (actionRoute == "grades") {
+        } else if ("grades".equals(actionRoute)) {
             showGrades();
         }
     }

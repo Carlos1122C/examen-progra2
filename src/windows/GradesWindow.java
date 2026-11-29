@@ -64,6 +64,14 @@ public class GradesWindow extends JFrame {
         bottomPanel.add(averageLabel);
         panel.add(bottomPanel, BorderLayout.SOUTH);
 
+        Runnable showAverage = () -> {
+            if (table.getRowCount() == 0) {
+                averageLabel.setText("No hay notas");
+            } else {
+                averageLabel.setText("Promedio: " + String.format("%.2f", table.getAverage()));
+            }
+        };
+
         addButton.addActionListener(e -> {
             String subject = subjectField.getText().trim();
             String gradeText = gradeField.getText().trim();
@@ -89,21 +97,18 @@ public class GradesWindow extends JFrame {
             table.addRow(new Object[] { subject, grade });
             subjectField.setText("");
             gradeField.setText("");
+            showAverage.run();
         });
 
         deleteButton.addActionListener(e -> {
-            if (!table.removeSelectedRow()) {
+            if (table.removeSelectedRow()) {
+                showAverage.run();
+            } else {
                 JOptionPane.showMessageDialog(this, "Selecciona una fila para borrar.");
             }
         });
 
-        averageButton.addActionListener(e -> {
-            if (table.getRowCount() == 0) {
-                averageLabel.setText("No hay notas");
-            } else {
-                averageLabel.setText("Promedio: " + String.format("%.2f", table.getAverage()));
-            }
-        });
+        averageButton.addActionListener(e -> showAverage.run());
 
         setVisible(true);
     }
