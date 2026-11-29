@@ -1,8 +1,8 @@
 # Examen práctico: Gestor de notas
 
 **Materia:** Programación 2
-**Nombre:** ______________________________
-**Fecha de entrega:** _____________________
+**Nombre:** __Juan Carlos Araca Mamani____________________________
+**Fecha de entrega:** __29/11/2026___________________
 
 ## 1. Contexto
 
